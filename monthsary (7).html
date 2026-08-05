@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary, My Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+<!--
+=====================================================================
+  HOW TO MAKE THIS YOURS
+  1. Scroll down to "EDIT ME — SITE CONTENT" in the CSS/JS below.
+  2. Replace the names, month count, and paragraph text.
+  3. Replace photos: each --photo-N variable in :root holds a
+     placeholder. Swap the data-URL for a real image URL or a
+     path to your own uploaded photo, e.g.
+         --photo-1: url('https://your-image-link.jpg');
+  4. Replace SONG_EMBED_URL with a YouTube embed link of your song.
+=====================================================================
+-->
+
+<style>
+  :root{
+    --maroon-deep:#5c0f1a;
+    --maroon:#7c1524;
+    --maroon-bright:#a4202f;
+    --cream:#f6ecd9;
+    --cream-dim:#ecdfc4;
+    --gold:#c9a24b;
+    --ink:#3a1c14;
+    --blush:#e8b4b3;
+
+    --photo-1: url('photo1.jpg');
+    --photo-2: url('photo2.jpg');
+    --photo-3: url('photo3.jpg');
+    --photo-4: url('photo4.jpg');
+    --photo-5: url('photo5.jpg');
+    --photo-6: url('photo6.jpeg');
+    --photo-7: url('photo7 .jpeg');
+    --photo-8: url('photo8.jpg');
+    --photo-hero: url('herophoto.jpg');
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Cormorant Garamond', serif;
+    background:var(--maroon-deep);
+    color:var(--cream);
+    overflow-x:hidden;
+  }
+
+  body.locked{overflow:hidden; height:100vh;}
+
+  .script{font-family:'Great Vibes', cursive;}
+  .hand{font-family:'Caveat', cursive;}
+
+  /* ---------- floating hearts / notes layer ---------- */
+  #floaters{
+    position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden;
+  }
+  .floater{
+    position:absolute; bottom:-40px; opacity:.85; font-size:1.4rem;
+    animation:rise linear forwards;
+    color:var(--blush);
+  }
+  @keyframes rise{
+    to{ transform:translateY(-110vh) rotate(30deg); opacity:0; }
+  }
+
+  /* ================= ENVELOPE INTRO ================= */
+  #envelope-screen{
+    position:fixed; inset:0; z-index:100;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(ellipse at top, #6b2a1e 0%, transparent 60%),
+      linear-gradient(180deg,#3d2417 0%, #1c1108 100%);
+    transition:opacity 1s ease, visibility 1s ease;
+  }
+  #envelope-screen.hidden{
+    opacity:0; visibility:hidden; pointer-events:none;
+  }
+  .envelope-wrap{ text-align:center; }
+  .envelope-caption{
+    font-family:'Caveat', cursive; font-size:1.6rem; color:var(--cream);
+    margin-bottom:22px; letter-spacing:.5px;
+  }
+  .envelope{
+    position:relative; width:280px; height:190px; margin:0 auto;
+    cursor:pointer; filter:drop-shadow(0 20px 30px rgba(0,0,0,.5));
+  }
+  .env-back{
+    position:absolute; inset:0;
+    background:linear-gradient(160deg,#a4202f,#7c1524);
+    border-radius:6px;
+  }
+  .env-letter{
+    position:absolute; left:14px; right:14px; top:-18px; height:150px;
+    background:var(--cream);
+    border-radius:4px;
+    box-shadow:0 8px 16px rgba(0,0,0,.35);
+    transition:transform 1s cubic-bezier(.6,-0.2,.3,1.3);
+    z-index:1;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--maroon-deep); font-family:'Great Vibes',cursive; font-size:1.5rem;
+    text-align:center; padding:10px;
+  }
+  .envelope.open .env-letter{ transform:translateY(-130px) scale(1.03); }
+  .env-front-left, .env-front-right, .env-front-bottom{
+    position:absolute; z-index:2;
+  }
+  .env-front-bottom{
+    left:0; right:0; bottom:0; height:100px;
+    background:linear-gradient(160deg,#8c1a28,#5c0f1a);
+    clip-path: polygon(0 100%, 100% 100%, 50% 35%);
+  }
+  .env-front-left{
+    left:0; top:0; width:50%; height:100%;
+    background:linear-gradient(100deg,#8c1a28,#6a1220);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .env-front-right{
+    right:0; top:0; width:50%; height:100%;
+    background:linear-gradient(260deg,#8c1a28,#6a1220);
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  }
+  .env-flap{
+    position:absolute; left:0; right:0; top:0; height:100px;
+    background:linear-gradient(160deg,#a4202f,#7c1524);
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin:top center;
+    transition:transform .8s cubic-bezier(.6,-0.2,.3,1.3);
+    z-index:3;
+  }
+  .envelope.open .env-flap{ transform:rotateX(180deg); }
+  .seal{
+    position:absolute; left:50%; top:52px; transform:translate(-50%,0);
+    width:46px; height:46px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #d9a53d, var(--gold) 60%, #8a6a1f 100%);
+    z-index:4; display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; color:#5c3d0a; box-shadow:0 3px 6px rgba(0,0,0,.4);
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .envelope.open .seal{ opacity:0; transform:translate(-50%,0) scale(.4); }
+  .envelope-hint{
+    margin-top:26px; font-size:.85rem; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold); opacity:.8;
+  }
+
+  /* ================= SECTION SHARED ================= */
+  section{
+    position:relative; width:100%;
+    padding:110px 24px;
+  }
+  .reveal{
+    opacity:0; transform:translateY(40px);
+    transition:opacity .9s ease, transform .9s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  .eyebrow{
+    text-transform:uppercase; letter-spacing:4px; font-size:.75rem;
+    color:var(--gold); font-family:'Cormorant Garamond',serif; font-weight:600;
+    margin-bottom:14px; text-align:center;
+  }
+
+  /* ================= HERO ================= */
+  #hero{
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center;
+    background:var(--photo-hero);
+    background-size:cover; background-position:center;
+  }
+  #hero::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(30,6,10,.35), rgba(30,6,10,.75));
+  }
+  #hero > *{ position:relative; z-index:2; }
+  #hero .months{
+    font-size:clamp(3rem, 10vw, 6rem);
+    line-height:1;
+    text-shadow:0 6px 24px rgba(0,0,0,.5);
+  }
+  #hero .to{
+    font-family:'Cormorant Garamond', serif; font-size:1.1rem;
+    letter-spacing:6px; text-transform:uppercase; color:var(--blush);
+    margin:18px 0 6px;
+  }
+  #hero .love{
+    font-size:clamp(2rem,6vw,3rem);
+  }
+  .scroll-cue{
+    margin-top:60px; font-size:.75rem; letter-spacing:3px; text-transform:uppercase;
+    color:var(--cream); opacity:.7; animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
+
+  /* ================= JOURNEY ================= */
+  #journey{ background:var(--cream); color:var(--ink); }
+  #journey h2{
+    text-align:center; font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:34px;
+  }
+  .journey-row{
+    display:flex; gap:40px; align-items:center; justify-content:center;
+    max-width:920px; margin:0 auto; flex-wrap:wrap;
+  }
+  .polaroid{
+    background:#fff; padding:12px 12px 34px; box-shadow:0 12px 24px rgba(0,0,0,.25);
+    width:180px; flex:0 0 auto;
+  }
+  .polaroid .photo{
+    width:100%; aspect-ratio:1/1; background-size:cover; background-position:center;
+  }
+  .polaroid figcaption{
+    display:block; text-align:center; margin-top:10px; font-family:'Caveat',cursive;
+    font-size:1.1rem; color:#555;
+  }
+  .rot-l{ transform:rotate(-6deg); }
+  .rot-r{ transform:rotate(5deg); }
+  .journey-text{
+    max-width:360px; font-size:1.15rem; line-height:1.7; text-align:center;
+  }
+
+  /* ================= GALLERY ================= */
+  #gallery{ background:var(--maroon); }
+  #gallery h2{
+    text-align:center; font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:50px;
+  }
+  .board{
+    max-width:960px; margin:0 auto; display:grid;
+    grid-template-columns:repeat(4,1fr); gap:26px 20px;
+  }
+  .pin{
+    background:#fdfdfa; padding:10px 10px 28px; box-shadow:0 14px 22px rgba(0,0,0,.35);
+    position:relative;
+  }
+  .pin .photo{ width:100%; aspect-ratio:4/5; background-size:cover; background-position:center; }
+  .pin::before{
+    content:'♥'; position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    color:var(--blush); font-size:1.1rem; text-shadow:0 2px 4px rgba(0,0,0,.4);
+  }
+  .pin:nth-child(2n){ transform:rotate(-4deg); }
+  .pin:nth-child(2n+1){ transform:rotate(3deg); }
+  .pin:nth-child(3n){ transform:rotate(-2deg); }
+
+  /* ================= FAVORITE PERSON ================= */
+  #favorite{ background:var(--maroon); text-align:center; }
+  #favorite h2{ font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:30px; }
+  .filmstrip{
+    display:flex; justify-content:center; gap:6px; max-width:640px; margin:0 auto;
+    border:10px solid #101010; background:#101010;
+  }
+  .filmstrip .photo{ width:100%; height:280px; background-size:cover; background-position:center; }
+  #favorite .tagline{
+    margin-top:24px; font-family:'Great Vibes',cursive; font-size:2rem; color:var(--blush);
+  }
+  .letter-btn{
+    margin-top:40px; display:inline-flex; align-items:center; gap:10px;
+    background:var(--cream); color:var(--maroon-deep); border:none;
+    font-family:'Cormorant Garamond',serif; font-weight:600; letter-spacing:1px;
+    padding:14px 26px; border-radius:30px; cursor:pointer; font-size:1rem;
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+    transition:transform .25s ease;
+  }
+  .letter-btn:hover{ transform:translateY(-3px); }
+
+  /* ================= LETTER ================= */
+  #letter{
+    background:var(--maroon-deep);
+    display:flex; justify-content:center;
+  }
+  .note{
+    max-width:640px; width:100%; display:flex; gap:24px; flex-wrap:wrap;
+    justify-content:center; align-items:flex-start;
+    background:var(--cream-dim); color:var(--ink);
+    padding:34px; box-shadow:0 20px 40px rgba(0,0,0,.4);
+  }
+  .note .polaroid{ box-shadow:0 8px 16px rgba(0,0,0,.2); }
+  .note-text{
+    flex:1 1 260px; font-family:'Caveat',cursive; font-size:1.35rem; line-height:1.6;
+    white-space:pre-line;
+  }
+
+  /* ================= SONG ================= */
+  #song{ background:var(--maroon); text-align:center; }
+  #song h2{ font-family:'Great Vibes',cursive; font-size:2.4rem; margin-bottom:40px; color:var(--blush); }
+  .vinyl-wrap{
+    position:relative; max-width:520px; margin:0 auto; display:flex;
+    align-items:center; justify-content:center;
+  }
+  .vinyl{
+    width:230px; height:230px; border-radius:50%;
+    background:
+      repeating-radial-gradient(circle, #111 0 3px, #1c1c1c 3px 6px);
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+    animation:spin 6s linear infinite;
+    position:relative;
+  }
+  .vinyl::after{
+    content:''; position:absolute; inset:38%; border-radius:50%;
+    background:var(--gold);
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .song-embed{
+    margin-left:-40px; width:280px; max-width:60vw; border-radius:8px;
+    box-shadow:0 14px 30px rgba(0,0,0,.5); position:relative; z-index:2;
+    aspect-ratio:16/9; border:none;
+  }
+  @media (max-width:560px){
+    .vinyl-wrap{ flex-direction:column; }
+    .song-embed{ margin-left:0; margin-top:-30px; width:90%; }
+  }
+
+  /* ================= CLOSING ================= */
+  #closing{
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center;
+    background:var(--photo-hero);
+  }
+  #closing::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(30,6,10,.55), rgba(20,4,7,.85));
+  }
+  #closing > *{ position:relative; z-index:2; }
+  #closing .big{ font-family:'Great Vibes',cursive; font-size:clamp(2.4rem,7vw,4rem); }
+  #closing .sub{ margin-top:14px; font-size:1.1rem; letter-spacing:2px; color:var(--blush); }
+
+  footer{
+    text-align:center; padding:30px; font-size:.8rem; color:var(--gold); background:var(--maroon-deep);
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="floaters"></div>
+
+<!-- ============ ENVELOPE INTRO ============ -->
+<div id="envelope-screen">
+  <div class="envelope-wrap">
+    <div class="envelope-caption">You've got mail 💌</div>
+    <div class="envelope" id="envelope">
+      <div class="env-letter">Click the seal<br>to open</div>
+      <div class="env-back"></div>
+      <div class="env-front-left"></div>
+      <div class="env-front-right"></div>
+      <div class="env-front-bottom"></div>
+      <div class="env-flap"></div>
+      <div class="seal" id="seal">❤</div>
+    </div>
+    <div class="envelope-hint">tap the wax seal</div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="to reveal">Happy</div>
+  <div class="months script reveal">1st Monthsary</div>
+  <div class="love script reveal">My Love</div>
+  <div class="scroll-cue reveal">scroll down ↓</div>
+</section>
+
+<!-- ============ OUR MONTHS TOGETHER ============ -->
+<section id="journey">
+  <h2 class="script reveal">Our 1 Months Together</h2>
+  <div class="journey-row">
+    <figure class="polaroid rot-l reveal">
+      <div class="photo" style="background-image:var(--photo-1)"></div>
+      <figcaption>day one</figcaption>
+    </figure>
+    <p class="journey-text reveal">
+      It's kind of amazing how six months have already passed. It doesn't
+      feel that long, but at the same time, we've already shared so many
+      memories together. From the random conversations to the small moments
+      that might seem simple to others, they all mean a lot to me because
+      I experienced them with you.
+    </p>
+    <figure class="polaroid rot-r reveal">
+      <div class="photo" style="background-image:var(--photo-2)"></div>
+      <figcaption>us, lately</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <h2 class="script reveal">Little Moments We Made</h2>
+  <div class="board">
+    <figure class="pin reveal"><div class="photo" style="background-image:var(--photo-3)"></div></figure>
+    <figure class="pin reveal"><div class="photo" style="background-image:var(--photo-4)"></div></figure>
+    <figure class="pin reveal"><div class="photo" style="background-image:var(--photo-5)"></div></figure>
+    <figure class="pin reveal"><div class="photo" style="background-image:var(--photo-6)"></div></figure>
+    <figure class="pin reveal"><div class="photo" style="background-image:var(--photo-7)"></div></figure>
+    <figure class="pin reveal"><div class="photo" style="background-image:var(--photo-8)"></div></figure>
+    <figure class="pin reveal"><div class="photo" style="background-image:var(--photo-1)"></div></figure>
+    <figure class="pin reveal"><div class="photo" style="background-image:var(--photo-2)"></div></figure>
+  </div>
+</section>
+
+<!-- ============ FAVORITE PERSON ============ -->
+<section id="favorite">
+  <h2 class="script reveal">My Favorite Person</h2>
+  <div class="filmstrip reveal">
+    <div class="photo" style="background-image:var(--photo-4)"></div>
+    <div class="photo" style="background-image:var(--photo-6)"></div>
+  </div>
+  <div class="tagline reveal">I love you so much!</div>
+  <button class="letter-btn reveal" id="letterBtn">✉ read my little letter</button>
+</section>
+
+<!-- ============ LETTER ============ -->
+<section id="letter">
+  <div class="note reveal">
+    <figure class="polaroid rot-l">
+      <div class="photo" style="background-image:var(--photo-5)"></div>
+      <figcaption>you &amp; me</figcaption>
+    </figure>
+    <div class="note-text">Hi love,
+
+Happy 1st monthsary, Denden! ❤️
+
+It's been one month since sinagot mo ako, and sobrang saya ko na naging boyfriend mo. Thank you for choosing me, baby. Kahit busy ka na lagi at marami kang ginagawa, gusto ko lang sabihin na sobrang proud ako sa'yo. Lagi kitang susuportahan sa lahat ng ginagawa mo dahil alam kong binibigay mo ang best mo para maabot ang mga pangarap mo.
+
+And baby, huwag kang mag-alala na iiwan kita, kasi gusto kitang makasama habang buhay. Gusto kitang pakasalan balang araw. ❤️
+
+Sorry kung minsan nagseselos ako. Alam ko namang ako lang ang mahal mo. Nagseselos lang ako kasi minsan kapag may kausap ka, feeling ko nakakalimutan mo ako. Pero alam kong wala naman akong dapat ipag-alala. Hehe.
+
+Baby, tandaan mo palagi na mahal na mahal kita. Lagi kong ibibigay ang pagmamahal na deserve mo, kasi deserve mo ang lahat ng pagmamahal sa mundo. Mahal na ang lahat ngayon, pero hinding-hindi ako magtitipid sa pagmamahal ko sa'yo.
+
+Thank you for making me the happiest. I'm so grateful na ikaw ang girlfriend ko, at excited pa akong gumawa ng mas marami pang memories kasama ka.
+
+Happy Monthsary, Den!!! ❤️  
+
+I love you so, so much!! Forever and always. 🤍
+
+
+Yours always.</div>
+  </div>
+</section>
+
+<!-- ============ SONG ============ -->
+<section id="song">
+  <h2 class="reveal">This song reminds me of us</h2>
+  <div class="vinyl-wrap reveal">
+    <div class="vinyl"></div>
+    <!-- Replace the src below with your own song's YouTube embed link -->
+    <iframe class="song-embed"
+      src="Star Song - Rob Deniel (Official Music Video).mp4"
+      title="Star song" allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section id="closing">
+  <div class="big reveal">Happy 1st Monthsary</div>
+  <div class="sub reveal">my love, here's to many more ❤</div>
+</section>
+
+<footer>made with ❤ for you</footer>
+
+<script>
+  /* ---------------- EDIT ME — SITE CONTENT ----------------
+     Quick-swap points if you don't want to dig through the CSS:
+     - Search "6th Monthsary" / "6 Months Together" to change the count.
+     - Search "photo-1" ... "photo-8" in the <style> :root block
+       to replace the placeholder photo gradients with real image URLs.
+     - Search "note-text" above to rewrite the letter.
+     - Replace the YouTube link in the <iframe> under #song.
+  ------------------------------------------------------------ */
+
+  // envelope open interaction
+  const envelope = document.getElementById('envelope');
+  const seal = document.getElementById('seal');
+  const envScreen = document.getElementById('envelope-screen');
+
+  function openEnvelope(){
+    envelope.classList.add('open');
+    setTimeout(()=>{
+      envScreen.classList.add('hidden');
+      document.body.classList.remove('locked');
+    }, 900);
+  }
+  seal.addEventListener('click', openEnvelope);
+  envelope.addEventListener('click', openEnvelope);
+
+  // letter reveal button -> scroll to letter section
+  document.getElementById('letterBtn').addEventListener('click', ()=>{
+    document.getElementById('letter').scrollIntoView({behavior:'smooth'});
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); }
+    });
+  }, {threshold:.2});
+  revealEls.forEach(el=>io.observe(el));
+
+  // floating hearts / notes
+  const floaters = document.getElementById('floaters');
+  const symbols = ['♥','♡','♪'];
+  function spawnFloater(){
+    const s = document.createElement('div');
+    s.className = 'floater';
+    s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.fontSize = (1 + Math.random()*1.4) + 'rem';
+    const duration = 6 + Math.random()*6;
+    s.style.animationDuration = duration + 's';
+    floaters.appendChild(s);
+    setTimeout(()=> s.remove(), duration*1000);
+  }
+  setInterval(spawnFloater, 900);
+</script>
+
+</body>
+</html>
